@@ -68,7 +68,7 @@ Everything Turner saves is core block markup and core settings: block attributes
 
 - The menu follows page order only when it's a Page List; there's no hiding a page from the menu, and no removing a page.
 - Layout only knows media & text, columns and cover blocks.
-- Colour changes the section's background and text; blocks inside with colours of their own keep them.
+- Color changes the section's background and text; blocks inside with colours of their own keep them.
 - No mobile layout, and not checked with screen readers.
 - Tested in headless Chrome only.
 

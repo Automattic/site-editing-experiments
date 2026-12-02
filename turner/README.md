@@ -38,7 +38,7 @@ The **site name** and **logo**, which show on every page.
 
 ### Pages
 
-Every page, in the order the menu shows them, with **Homepage** and **Draft · not in the menu yet** badges. Move pages up and down to reorder the menu, **Make this the homepage** from ⋮, and **Add page** by name (it opens straight away, as a draft until published). The order is each page's menu order, which the Page List menu block themes start with follows; a menu made of custom links won't follow it.
+Every page, in the order the menu shows them, with **Homepage** and **Draft · not in the menu yet** badges. Move pages up and down to reorder the menu (the menu on the canvas follows straight away, the site's when you publish), **Make this the homepage** from ⋮, and **Add page** by name (it opens straight away, as a draft until published). The order is each page's menu order, which the Page List menu block themes start with follows; a menu made of custom links won't follow it.
 
 **Blog posts** are below: **Write a post** opens a plain writing view with a title and only the blocks writing needs (paragraphs, headings, pictures, galleries, lists, quotes, embeds), with no template around it.
 
@@ -64,11 +64,13 @@ Everything Turner saves is core block markup and core settings: block attributes
 - The page's template (by the template hierarchy for pages) is parsed and shown with `BlockEditorProvider` and `BlockCanvas`, with the page as block context, so Post Content and the template parts edit their own records through core-data. The template itself isn't changed.
 - Every block gets an explicit editing mode: content blocks `contentOnly`, the rest `disabled`. The Navigation, Query and Comments blocks, and everything in them, are always `disabled`.
 - The section tools sit over the canvas iframe and change sections with `replaceInnerBlocks` and `updateBlockAttributes`.
+- Moved pages are kept in a small store until Publish, not as core-data edits, which a Page List can't show: the pages already loaded take the new menu order in place, and an api-fetch middleware gives later page requests the same. Publish saves each moved page's menu order.
 - Layouts are Create not Learn's arrangements, copied into `src/layouts/` (see its README for where from).
 - Colours and fonts are previewed by `POST /turner/v1/preview-styles`, which returns the global stylesheet and font faces with them as the user's styles, without saving anything.
 
 ## Known gaps
 
+- Undo doesn't cover moving pages; move them back instead.
 - The menu follows page order only when it's a Page List; there's no hiding a page from the menu, and no removing a page.
 - Color changes the section's background and text; blocks inside with colours of their own keep them.
 - No mobile layout, and not checked with screen readers.

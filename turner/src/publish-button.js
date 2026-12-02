@@ -1,6 +1,6 @@
 /**
  * Publish: saves every change at once (the page, the header and footer,
- * the look, the site name, the page order), and publishes a draft that's
+ * the colors and fonts, the site name, the order of the pages), and publishes a draft that's
  * open. There's no separate Save.
  */
 import { Button } from '@wordpress/components';
@@ -9,9 +9,12 @@ import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { __, _n, sprintf, _x } from '@wordpress/i18n';
 
+import { store as pageOrderStore, publishPageOrder } from './page-order';
+
 export default function PublishButton( { doc } ) {
 	const [ message, setMessage ] = useState( '' );
-	const { dirty, isSaving, isDraft } = useSelect(
+	const [ isPublishing, setIsPublishing ] = useState( false );
+	const { dirty, isSaving, isDraft, moved } = useSelect(
 		( select ) => {
 			const core = select( coreStore );
 			const record = doc.id
@@ -19,6 +22,7 @@ export default function PublishButton( { doc } ) {
 				: null;
 			return {
 				dirty: core.__experimentalGetDirtyEntityRecords(),
+				moved: select( pageOrderStore ).getChanges().length,
 				isSaving: core.__experimentalGetEntitiesBeingSaved().length > 0,
 				isDraft:
 					record?.status === 'draft' ||
@@ -30,11 +34,14 @@ export default function PublishButton( { doc } ) {
 	const { editEntityRecord, saveEditedEntityRecord } =
 		useDispatch( coreStore );
 
-	const count = dirty.length;
-	const canPublish = ( count > 0 || isDraft ) && ! isSaving;
+	// Each page that moved in the menu counts as a change.
+	const count = dirty.length + moved;
+	const busy = isSaving || isPublishing;
+	const canPublish = ( count > 0 || isDraft ) && ! busy;
 
 	const publish = async () => {
 		setMessage( '' );
+		setIsPublishing( true );
 		try {
 			if ( isDraft ) {
 				editEntityRecord( 'postType', doc.postType, doc.id, {
@@ -68,6 +75,8 @@ export default function PublishButton( { doc } ) {
 					}
 				);
 			}
+			// The menu's new order last, once the pages it lists are saved.
+			await publishPageOrder();
 			setMessage( __( 'Published', 'turner' ) );
 			setTimeout( () => setMessage( '' ), 2500 );
 		} catch ( error ) {
@@ -75,6 +84,8 @@ export default function PublishButton( { doc } ) {
 				error?.message ||
 					__( 'Something went wrong. Try again.', 'turner' )
 			);
+		} finally {
+			setIsPublishing( false );
 		}
 	};
 
@@ -83,7 +94,7 @@ export default function PublishButton( { doc } ) {
 		'button: save and publish every change',
 		'turner'
 	);
-	if ( isSaving ) {
+	if ( busy ) {
 		label = __( 'Publishing…', 'turner' );
 	} else if ( count > 0 ) {
 		label = sprintf(
@@ -110,7 +121,7 @@ export default function PublishButton( { doc } ) {
 				onClick={ publish }
 				disabled={ ! canPublish }
 				accessibleWhenDisabled
-				isBusy={ isSaving }
+				isBusy={ busy }
 			>
 				{ label }
 			</Button>

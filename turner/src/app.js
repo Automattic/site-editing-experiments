@@ -17,6 +17,7 @@ import StylePanel from './style-panel';
 import SitePanel from './site-panel';
 import PublishButton from './publish-button';
 import { useUndoShortcuts } from './undo';
+import { store as pageOrderStore } from './page-order';
 
 export default function App() {
 	const [ doc, setDoc ] = useState( {
@@ -234,7 +235,7 @@ function useWarnBeforeLeaving() {
 	const isDirty = useSelect(
 		( select ) =>
 			select( coreStore ).__experimentalGetDirtyEntityRecords().length >
-			0,
+				0 || select( pageOrderStore ).getChanges().length > 0,
 		[]
 	);
 	useEffect( () => {

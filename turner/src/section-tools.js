@@ -24,8 +24,8 @@ import {
 } from '@wordpress/icons';
 
 import AddSection from './add-section';
+import LayoutPanel, { hasLayouts } from './layout-panel';
 import {
-	nextLayout,
 	nextColour,
 	moveSection,
 	removeSection,
@@ -44,6 +44,12 @@ export default function SectionTools( { body } ) {
 	const overlayRef = useRef();
 	const [ hover, setHover ] = useState( null );
 	const [ adding, setAdding ] = useState( null );
+	// The section whose layouts are open, by position on the page: picking
+	// a layout puts a new block in its place.
+	const [ layoutFor, setLayoutFor ] = useState( null );
+	// Whether each section has other layouts, worked out once per version
+	// of it rather than on every pointer move.
+	const layoutCache = useRef( new WeakMap() );
 	const [ feedback, setFeedback ] = useState( null );
 	const [ , rerender ] = useReducer( ( n ) => n + 1, 0 );
 	const leaveTimer = useRef();
@@ -130,6 +136,14 @@ export default function SectionTools( { body } ) {
 	}, [ body, win ] );
 
 	useEffect( () => setFeedback( null ), [ hover?.clientId ] );
+
+	const closeLayouts = useCallback( () => setLayoutFor( null ), [] );
+	// Sections added, removed or moved under it: the layouts no longer
+	// belong to the section at that place.
+	const sectionCount = sectionIds.length;
+	useEffect( () => {
+		setLayoutFor( null );
+	}, [ sectionCount ] );
 
 	if ( ! frame || ! postContentId ) {
 		return null;
@@ -219,7 +233,22 @@ export default function SectionTools( { body } ) {
 		}
 	}
 
-	if ( hover?.type === 'section' ) {
+	// While a section's layouts are open, only that section is marked.
+	if ( layoutFor !== null ) {
+		const el = elementFor( sectionIds[ layoutFor ] );
+		if ( el ) {
+			children.push(
+				<div
+					key="layout-outline"
+					className="turner-section-outline is-active"
+					style={ toOverlay( el.getBoundingClientRect() ) }
+					aria-hidden
+				/>
+			);
+		}
+	}
+
+	if ( hover?.type === 'section' && layoutFor === null ) {
 		const el = elementFor( hover.clientId );
 		const index = sectionIds.indexOf( hover.clientId );
 		if ( el && index !== -1 ) {
@@ -228,9 +257,14 @@ export default function SectionTools( { body } ) {
 				Math.max( r.top + 12, visibleTop + 12 ),
 				r.top + r.height - 52
 			);
-			const layout = nextLayout( registry, hover.clientId, {
-				dryRun: true,
-			} );
+			const block = registry
+				.select( blockEditorStore )
+				.getBlock( hover.clientId );
+			let layout = block && layoutCache.current.get( block );
+			if ( block && layout === undefined ) {
+				layout = hasLayouts( registry, hover.clientId );
+				layoutCache.current.set( block, layout );
+			}
 			const run = ( fn ) => {
 				const result = fn();
 				setFeedback( result?.label || null );
@@ -275,11 +309,11 @@ export default function SectionTools( { body } ) {
 						{ layout && (
 							<Button
 								icon={ layoutIcon }
-								onClick={ () =>
-									run( () =>
-										nextLayout( registry, hover.clientId )
-									)
-								}
+								onClick={ () => {
+									setLayoutFor( index );
+									setHover( null );
+								} }
+								aria-expanded={ false }
 							>
 								{ _x(
 									'Layout',
@@ -394,6 +428,15 @@ export default function SectionTools( { body } ) {
 			<div ref={ overlayRef } className="turner-overlay">
 				{ children }
 			</div>
+			{ layoutFor !== null && (
+				<LayoutPanel
+					registry={ registry }
+					postContentId={ postContentId }
+					index={ layoutFor }
+					onClose={ closeLayouts }
+					onChange={ rerender }
+				/>
+			) }
 			{ adding && (
 				<AddSection
 					onClose={ () => setAdding( null ) }

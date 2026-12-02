@@ -12,7 +12,7 @@ msgstr ""
 "Language-Team: English (UK)\n"
 
 #: src/add-section.js:69
-#: src/section-tools.js:184
+#: src/section-tools.js:198
 msgid "Add a section"
 msgstr ""
 
@@ -49,10 +49,118 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
+#: src/layout-panel.js:82
 #: src/pages-panel.js:143
 #: src/site-panel.js:39
 #: src/style-panel.js:222
 msgid "Close"
+msgstr ""
+
+#: src/layout-panel.js:87
+msgid "The same words and pictures, arranged another way. Undo goes back."
+msgstr ""
+
+#: src/layouts/families/alternating-rows.js:68
+msgid "Alternating, starting on the left"
+msgstr ""
+
+#: src/layouts/families/alternating-rows.js:72
+msgid "Alternating, starting on the right"
+msgstr ""
+
+#: src/layouts/families/alternating-rows.js:76
+msgid "All images on the left"
+msgstr ""
+
+#: src/layouts/families/alternating-rows.js:80
+msgid "All images on the right"
+msgstr ""
+
+#: src/layouts/families/grid.js:42
+#. translators: %d: How many items sit side by side.
+msgid "%d per row"
+msgstr ""
+
+#: src/layouts/families/image-and-text.js:393
+msgid "Image on the left"
+msgstr ""
+
+#: src/layouts/families/image-and-text.js:397
+msgid "Image on the right"
+msgstr ""
+
+#: src/layouts/families/image-and-text.js:401
+msgid "Image above"
+msgstr ""
+
+#: src/layouts/families/image-and-text.js:405
+msgid "Image below"
+msgstr ""
+
+#: src/layouts/families/image-and-text.js:409
+msgid "Text over image"
+msgstr ""
+
+#: src/layouts/from-content/index.js:418
+msgid "Stacked"
+msgstr ""
+
+#: src/layouts/from-content/index.js:426
+msgid "Centered"
+msgstr "Centred"
+
+#: src/layouts/from-content/index.js:451
+msgid "Picture last"
+msgstr ""
+
+#: src/layouts/from-content/index.js:452
+msgid "Picture first"
+msgstr ""
+
+#: src/layouts/from-content/index.js:468
+msgid "Picture on the left"
+msgstr ""
+
+#: src/layouts/from-content/index.js:469
+msgid "Picture on the right"
+msgstr ""
+
+#: src/layouts/from-content/index.js:484
+msgid "Picture behind"
+msgstr ""
+
+#: src/layouts/from-content/index.js:509
+msgid "Split in two"
+msgstr ""
+
+#: src/layouts/from-content/index.js:529
+msgid "Card"
+msgstr ""
+
+#: src/layouts/from-content/index.js:720
+#. translators: %d: a number of columns.
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/layouts/from-content/index.js:792
+#. translators: 1: rows, 2: columns.
+msgid "%1$d × %2$d grid"
+msgstr ""
+
+#: src/layouts/from-content/index.js:806
+#. translators: %d: a number of columns.
+msgid "Featured, %d across"
+msgstr ""
+
+#: src/layouts/from-content/index.js:820
+#. translators: %d: a number of columns.
+msgid "Banner, then %d across"
+msgstr ""
+
+#: src/layouts/index.js:325
+msgid "As it is"
 msgstr ""
 
 #: src/pages-panel.js:148
@@ -69,12 +177,12 @@ msgid "Draft · not in the menu yet"
 msgstr ""
 
 #: src/pages-panel.js:198
-#: src/section-tools.js:307
+#: src/section-tools.js:341
 msgid "Move up"
 msgstr ""
 
 #: src/pages-panel.js:206
-#: src/section-tools.js:322
+#: src/section-tools.js:356
 msgid "Move down"
 msgstr ""
 
@@ -129,45 +237,40 @@ msgid_plural "Publish (%d changes)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/section-actions.js:160
-#. translators: 1: layout number, 2: how many layouts.
-msgid "Layout %1$d of %2$d"
-msgstr ""
-
-#: src/section-actions.js:252
-msgid "This theme has no colors to choose from"
-msgstr "This theme has no colours to choose from"
-
-#: src/section-actions.js:271
+#: src/section-actions.js:118
 msgid "This section can’t change color"
 msgstr "This section can’t change colour"
 
-#: src/section-actions.js:319
+#: src/section-actions.js:166
 msgid "Theme color"
 msgstr "Theme colour"
 
-#: src/section-tools.js:199
+#: src/section-actions.js:99
+msgid "This theme has no colors to choose from"
+msgstr "This theme has no colours to choose from"
+
+#: src/section-tools.js:213
 msgid "Site header"
 msgstr ""
 
-#: src/section-tools.js:200
+#: src/section-tools.js:214
 msgid "Site footer"
 msgstr ""
 
-#: src/section-tools.js:202
+#: src/section-tools.js:216
 msgid "Shared part"
 msgstr ""
 
-#: src/section-tools.js:213
+#: src/section-tools.js:227
 #. translators: %s: Site header or Site footer.
 msgid "%s · Changes show on every page"
 msgstr ""
 
-#: src/section-tools.js:337
+#: src/section-tools.js:371
 msgid "Remove section"
 msgstr ""
 
-#: src/section-tools.js:384
+#: src/section-tools.js:418
 msgid "Add section"
 msgstr ""
 
@@ -258,6 +361,11 @@ msgctxt "top bar button and panel: colors and fonts"
 msgid "Style"
 msgstr ""
 
+#: src/layout-panel.js:79
+msgctxt "panel title"
+msgid "Layout"
+msgstr ""
+
 #: src/pages-panel.js:310
 msgctxt "post status"
 msgid "Draft"
@@ -268,17 +376,17 @@ msgctxt "button: save and publish every change"
 msgid "Publish"
 msgstr ""
 
-#: src/section-tools.js:269
+#: src/section-tools.js:303
 msgctxt "toolbar label"
 msgid "Section"
 msgstr ""
 
-#: src/section-tools.js:284
+#: src/section-tools.js:318
 msgctxt "section toolbar button"
 msgid "Layout"
 msgstr ""
 
-#: src/section-tools.js:299
+#: src/section-tools.js:333
 msgctxt "section toolbar button"
 msgid "Color"
 msgstr "Colour"

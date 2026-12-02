@@ -149,7 +149,6 @@ $accent: var(--wp-admin-theme-color, #3858e9);
 
 .turner-section-tools {
 	pointer-events: auto;
-	transform: translateX(-100%);
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
@@ -180,7 +179,6 @@ $accent: var(--wp-admin-theme-color, #3858e9);
 
 .turner-add-between {
 	pointer-events: auto;
-	transform: translate(-50%, -50%);
 
 	.components-button {
 		border-radius: 999px;

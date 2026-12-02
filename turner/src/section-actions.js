@@ -249,7 +249,7 @@ export function nextColour( registry, clientId, body ) {
 	} );
 	if ( ! palette.length ) {
 		return {
-			label: __( 'This theme has no colours to choose from', 'turner' ),
+			label: __( 'This theme has no colors to choose from', 'turner' ),
 		};
 	}
 	const { updateBlockAttributes } = registry.dispatch( blockEditorStore );
@@ -264,11 +264,11 @@ export function nextColour( registry, clientId, body ) {
 				? Math.max( attrs.dimRatio ?? 50, 50 )
 				: attrs.dimRatio,
 		} );
-		return { label: next ? next.name : __( 'Theme colour', 'turner' ) };
+		return { label: next ? next.name : __( 'Theme color', 'turner' ) };
 	}
 
 	if ( ! hasBlockSupport( name, 'color' ) ) {
-		return { label: __( 'This section can’t change colour', 'turner' ) };
+		return { label: __( 'This section can’t change color', 'turner' ) };
 	}
 
 	const i = palette.findIndex( ( c ) => c.slug === attrs.backgroundColor );
@@ -316,7 +316,7 @@ export function nextColour( registry, clientId, body ) {
 			},
 		},
 	} );
-	return { label: next ? next.name : __( 'Theme colour', 'turner' ) };
+	return { label: next ? next.name : __( 'Theme color', 'turner' ) };
 }
 
 function setSections( registry, postContentId, blocks ) {

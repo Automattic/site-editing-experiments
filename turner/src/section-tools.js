@@ -13,7 +13,7 @@ import {
 	useReducer,
 	useCallback,
 } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __, sprintf, _x } from '@wordpress/i18n';
 import {
 	chevronUp,
 	chevronDown,
@@ -33,6 +33,8 @@ import {
 } from './section-actions';
 
 const LEAVE_DELAY = 250;
+
+const isRTL = () => document.documentElement.dir === 'rtl';
 
 export default function SectionTools( { body } ) {
 	const registry = useRegistry();
@@ -246,13 +248,29 @@ export default function SectionTools( { body } ) {
 				<div
 					key="tools"
 					className="turner-section-tools"
-					style={ { top: toolbarTop, left: r.left + r.width - 12 } }
+					style={
+						// At the section's end edge: the right in left-to-right
+						// languages, the left in right-to-left ones. Set here,
+						// not in CSS, as the RTL stylesheet can't mirror
+						// positions measured on screen.
+						isRTL()
+							? { top: toolbarTop, left: r.left + 12 }
+							: {
+									top: toolbarTop,
+									left: r.left + r.width - 12,
+									transform: 'translateX(-100%)',
+								}
+					}
 					{ ...toolsProps }
 				>
 					<div
 						className="turner-section-tools__bar"
 						role="toolbar"
-						aria-label={ __( 'Section', 'turner' ) }
+						aria-label={ _x(
+							'Section',
+							'toolbar label',
+							'turner'
+						) }
 					>
 						{ layout && (
 							<Button
@@ -263,7 +281,11 @@ export default function SectionTools( { body } ) {
 									)
 								}
 							>
-								{ __( 'Layout', 'turner' ) }
+								{ _x(
+									'Layout',
+									'section toolbar button',
+									'turner'
+								) }
 							</Button>
 						) }
 						<Button
@@ -274,7 +296,11 @@ export default function SectionTools( { body } ) {
 								)
 							}
 						>
-							{ __( 'Colour', 'turner' ) }
+							{ _x(
+								'Color',
+								'section toolbar button',
+								'turner'
+							) }
 						</Button>
 						<Button
 							icon={ chevronUp }
@@ -343,7 +369,11 @@ export default function SectionTools( { body } ) {
 					<div
 						key={ `add-${ insertAt }` }
 						className="turner-add-between"
-						style={ { top: at, left: r.left + r.width / 2 } }
+						style={ {
+							top: at,
+							left: r.left + r.width / 2,
+							transform: 'translate(-50%, -50%)',
+						} }
 						{ ...toolsProps }
 					>
 						<Button

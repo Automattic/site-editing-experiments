@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Turner\n"
+"Report-Msgid-Bugs-To: https://github.com/Automattic/site-editing-experiments/"
+"issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: turner\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/add-section.js:69
+#: src/section-tools.js:184
+msgid "Add a section"
+msgstr ""
+
+#: src/add-section.js:77
+msgid "There are no ready-made sections to add."
+msgstr ""
+
+#: src/add-section.js:87
+msgid "Kinds of section"
+msgstr ""
+
+#: src/app.js:108
+msgid "Undo"
+msgstr ""
+
+#: src/app.js:115
+msgid "Redo"
+msgstr ""
+
+#: src/app.js:126
+msgid "Open the full editor"
+msgstr ""
+
+#: src/app.js:158
+msgid "Your site has no pages yet."
+msgstr ""
+
+#: src/app.js:159
+msgid "Open Pages to add one."
+msgstr ""
+
+#: src/app.js:74
+#: src/pages-panel.js:49
+msgid "(no title)"
+msgstr ""
+
+#: src/pages-panel.js:143
+#: src/site-panel.js:39
+#: src/style-panel.js:222
+msgid "Close"
+msgstr ""
+
+#: src/pages-panel.js:148
+msgid ""
+"Your menu shows your published pages in this order. Publish to update it."
+msgstr ""
+
+#: src/pages-panel.js:183
+msgid "Homepage"
+msgstr ""
+
+#: src/pages-panel.js:188
+msgid "Draft · not in the menu yet"
+msgstr ""
+
+#: src/pages-panel.js:198
+#: src/section-tools.js:307
+msgid "Move up"
+msgstr ""
+
+#: src/pages-panel.js:206
+#: src/section-tools.js:322
+msgid "Move down"
+msgstr ""
+
+#: src/pages-panel.js:213
+msgid "More"
+msgstr ""
+
+#: src/pages-panel.js:236
+msgid "Make this the homepage"
+msgstr ""
+
+#: src/pages-panel.js:247
+msgid "Open in the full editor"
+msgstr ""
+
+#: src/pages-panel.js:264
+msgid "New page"
+msgstr ""
+
+#: src/pages-panel.js:265
+msgid "For example, Menu or Prices"
+msgstr ""
+
+#: src/pages-panel.js:279
+msgid "Add page"
+msgstr ""
+
+#: src/pages-panel.js:284
+msgid "Blog posts"
+msgstr ""
+
+#: src/pages-panel.js:292
+msgid "Write a post"
+msgstr ""
+
+#: src/publish-button.js:71
+msgid "Published"
+msgstr ""
+
+#: src/publish-button.js:76
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: src/publish-button.js:87
+msgid "Publishing…"
+msgstr ""
+
+#: src/publish-button.js:91
+#. translators: %d: number of things changed.
+msgid "Publish (%d change)"
+msgid_plural "Publish (%d changes)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/section-actions.js:160
+#. translators: 1: layout number, 2: how many layouts.
+msgid "Layout %1$d of %2$d"
+msgstr ""
+
+#: src/section-actions.js:252
+msgid "This theme has no colors to choose from"
+msgstr ""
+
+#: src/section-actions.js:271
+msgid "This section can’t change color"
+msgstr ""
+
+#: src/section-actions.js:319
+msgid "Theme color"
+msgstr ""
+
+#: src/section-tools.js:199
+msgid "Site header"
+msgstr ""
+
+#: src/section-tools.js:200
+msgid "Site footer"
+msgstr ""
+
+#: src/section-tools.js:202
+msgid "Shared part"
+msgstr ""
+
+#: src/section-tools.js:213
+#. translators: %s: Site header or Site footer.
+msgid "%s · Changes show on every page"
+msgstr ""
+
+#: src/section-tools.js:337
+msgid "Remove section"
+msgstr ""
+
+#: src/section-tools.js:384
+msgid "Add section"
+msgstr ""
+
+#: src/site-canvas.js:145
+msgid "This theme has no template for pages."
+msgstr ""
+
+#: src/site-panel.js:44
+msgid "Your site’s name and logo show on every page."
+msgstr ""
+
+#: src/site-panel.js:52
+msgid "Site name"
+msgstr ""
+
+#: src/site-panel.js:58
+msgid "Logo"
+msgstr ""
+
+#: src/site-panel.js:74
+msgid "Change logo"
+msgstr ""
+
+#: src/site-panel.js:75
+msgid "Add a logo"
+msgstr ""
+
+#: src/style-panel.js:193
+msgid "Colors"
+msgstr ""
+
+#: src/style-panel.js:198
+msgid "Typography"
+msgstr ""
+
+#: src/style-panel.js:227
+msgid "These change your whole site. Colors and fonts are chosen separately."
+msgstr ""
+
+#: src/writer.js:97
+msgid "Add a title"
+msgstr ""
+
+#: src/writer.js:98
+msgid "Title"
+msgstr ""
+
+#: turner.php
+#. Description of the plugin
+msgid ""
+"A very simple site editor. You edit the website itself: click text to type, "
+"click a picture to replace it, and hover a section to change its layout or "
+"colour, move it or remove it. The top bar has Pages, Style and Publish, and "
+"one link to the full editor. Everything it saves is core block markup and "
+"core settings."
+msgstr ""
+
+#: turner.php
+#. Plugin Name of the plugin
+msgid "Turner (experiment)"
+msgstr ""
+
+#: turner.php:210
+#: turner.php:47
+#: turner.php:48
+msgid "Simple editor"
+msgstr ""
+
+#: turner.php:91
+msgid "The simple editor needs a block theme, such as Twenty Twenty-Five."
+msgstr ""
+
+#: src/app.js:66
+#: src/pages-panel.js:140
+msgctxt "top bar button and panel"
+msgid "Pages"
+msgstr ""
+
+#: src/app.js:85
+#: src/site-panel.js:31
+msgctxt "top bar button and panel: site name and logo"
+msgid "Site"
+msgstr ""
+
+#: src/app.js:98
+#: src/style-panel.js:214
+msgctxt "top bar button and panel: colors and fonts"
+msgid "Style"
+msgstr ""
+
+#: src/pages-panel.js:310
+msgctxt "post status"
+msgid "Draft"
+msgstr ""
+
+#: src/publish-button.js:81
+msgctxt "button: save and publish every change"
+msgid "Publish"
+msgstr ""
+
+#: src/section-tools.js:269
+msgctxt "toolbar label"
+msgid "Section"
+msgstr ""
+
+#: src/section-tools.js:284
+msgctxt "section toolbar button"
+msgid "Layout"
+msgstr ""
+
+#: src/section-tools.js:299
+msgctxt "section toolbar button"
+msgid "Color"
+msgstr ""
+
+#: src/site-panel.js:85
+msgctxt "remove the site logo"
+msgid "Remove"
+msgstr ""
+
+#: src/style-panel.js:240
+msgctxt "the theme’s own colors or fonts"
+msgid "Theme default"
+msgstr ""

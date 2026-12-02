@@ -16,7 +16,7 @@ import {
 import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, _x } from '@wordpress/i18n';
 import { decodeEntities } from '@wordpress/html-entities';
 import {
 	chevronUp,
@@ -67,7 +67,10 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 						.sort(
 							( a, b ) =>
 								( a.menu_order ?? 0 ) - ( b.menu_order ?? 0 ) ||
-								titleOf( a ).localeCompare( titleOf( b ) )
+								titleOf( a ).localeCompare(
+									titleOf( b ),
+									document.documentElement.lang || undefined
+								)
 						)
 				: null,
 			posts: core.getEntityRecords( 'postType', 'post', POST_QUERY ),
@@ -129,9 +132,12 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 	};
 
 	return (
-		<aside className="turner-panel" aria-label={ __( 'Pages', 'turner' ) }>
+		<aside
+			className="turner-panel"
+			aria-label={ _x( 'Pages', 'top bar button and panel', 'turner' ) }
+		>
 			<div className="turner-panel__head">
-				<h2>{ __( 'Pages', 'turner' ) }</h2>
+				<h2>{ _x( 'Pages', 'top bar button and panel', 'turner' ) }</h2>
 				<Button
 					icon={ close }
 					label={ __( 'Close', 'turner' ) }
@@ -301,7 +307,11 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 								</span>
 								{ post.status === 'draft' && (
 									<span className="turner-badge is-draft">
-										{ __( 'Draft', 'turner' ) }
+										{ _x(
+											'Draft',
+											'post status',
+											'turner'
+										) }
 									</span>
 								) }
 							</button>

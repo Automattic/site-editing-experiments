@@ -6,7 +6,7 @@
 import { Button, Spinner } from '@wordpress/components';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import { __ } from '@wordpress/i18n';
+import { __, _x } from '@wordpress/i18n';
 import { close } from '@wordpress/icons';
 
 const MAX_CHOICES = 8;
@@ -190,7 +190,7 @@ export default function StylePanel( { onClose } ) {
 	const sections = [
 		{
 			aspect: 'color',
-			heading: __( 'Colours', 'turner' ),
+			heading: __( 'Colors', 'turner' ),
 			preview: ( config ) => ( { colours: swatches( config ) } ),
 		},
 		{
@@ -201,9 +201,22 @@ export default function StylePanel( { onClose } ) {
 	];
 
 	return (
-		<aside className="turner-panel" aria-label={ __( 'Style', 'turner' ) }>
+		<aside
+			className="turner-panel"
+			aria-label={ _x(
+				'Style',
+				'top bar button and panel: colors and fonts',
+				'turner'
+			) }
+		>
 			<div className="turner-panel__head">
-				<h2>{ __( 'Style', 'turner' ) }</h2>
+				<h2>
+					{ _x(
+						'Style',
+						'top bar button and panel: colors and fonts',
+						'turner'
+					) }
+				</h2>
 				<Button
 					icon={ close }
 					label={ __( 'Close', 'turner' ) }
@@ -212,7 +225,7 @@ export default function StylePanel( { onClose } ) {
 			</div>
 			<p className="turner-panel__help">
 				{ __(
-					'These change your whole site. Colours and fonts are chosen separately.',
+					'These change your whole site. Colors and fonts are chosen separately.',
 					'turner'
 				) }
 			</p>
@@ -224,7 +237,11 @@ export default function StylePanel( { onClose } ) {
 						<ul className="turner-looks">
 							<li>
 								<Choice
-									title={ __( 'Theme default', 'turner' ) }
+									title={ _x(
+										'Theme default',
+										'the theme’s own colors or fonts',
+										'turner'
+									) }
 									{ ...preview( base ) }
 									isChosen={ isChosen( aspect, null ) }
 									onClick={ () => choose( aspect, null ) }
@@ -258,7 +275,7 @@ export default function StylePanel( { onClose } ) {
 const words = ( text ) =>
 	text
 		.toLowerCase()
-		.split( /[^a-z0-9]+/ )
+		.split( /[^\p{L}\p{N}]+/u )
 		.filter( Boolean )
 		.sort()
 		.join( ' ' );

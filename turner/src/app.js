@@ -5,7 +5,7 @@ import { SlotFillProvider, Popover, Button } from '@wordpress/components';
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import { __ } from '@wordpress/i18n';
+import { __, _x, isRTL } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
 import { undo as undoIcon, redo as redoIcon } from '@wordpress/icons';
 
@@ -62,7 +62,13 @@ export default function App() {
 							onClick={ () => toggle( 'pages' ) }
 							aria-expanded={ panel === 'pages' }
 						>
-							<span>{ __( 'Pages', 'turner' ) }</span>
+							<span>
+								{ _x(
+									'Pages',
+									'top bar button and panel',
+									'turner'
+								) }
+							</span>
 							{ doc.id ? (
 								<span className="turner-bar__current">
 									{ title || __( '(no title)', 'turner' ) }
@@ -76,7 +82,11 @@ export default function App() {
 							onClick={ () => toggle( 'site' ) }
 							aria-expanded={ panel === 'site' }
 						>
-							{ __( 'Site', 'turner' ) }
+							{ _x(
+								'Site',
+								'top bar button and panel: site name and logo',
+								'turner'
+							) }
 						</Button>
 						<Button
 							variant={
@@ -85,19 +95,23 @@ export default function App() {
 							onClick={ () => toggle( 'style' ) }
 							aria-expanded={ panel === 'style' }
 						>
-							{ __( 'Style', 'turner' ) }
+							{ _x(
+								'Style',
+								'top bar button and panel: colors and fonts',
+								'turner'
+							) }
 						</Button>
 					</div>
 					<div className="turner-bar__end">
 						<Button
-							icon={ undoIcon }
+							icon={ isRTL() ? redoIcon : undoIcon }
 							label={ __( 'Undo', 'turner' ) }
 							disabled={ ! hasUndo }
 							accessibleWhenDisabled
 							onClick={ () => undo() }
 						/>
 						<Button
-							icon={ redoIcon }
+							icon={ isRTL() ? undoIcon : redoIcon }
 							label={ __( 'Redo', 'turner' ) }
 							disabled={ ! hasRedo }
 							accessibleWhenDisabled

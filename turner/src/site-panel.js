@@ -5,7 +5,7 @@ import { Button, TextControl } from '@wordpress/components';
 import { MediaUpload } from '@wordpress/media-utils';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore, useEntityProp } from '@wordpress/core-data';
-import { __ } from '@wordpress/i18n';
+import { __, _x } from '@wordpress/i18n';
 import { close } from '@wordpress/icons';
 
 export default function SitePanel( { onClose } ) {
@@ -18,9 +18,22 @@ export default function SitePanel( { onClose } ) {
 	);
 
 	return (
-		<aside className="turner-panel" aria-label={ __( 'Site', 'turner' ) }>
+		<aside
+			className="turner-panel"
+			aria-label={ _x(
+				'Site',
+				'top bar button and panel: site name and logo',
+				'turner'
+			) }
+		>
 			<div className="turner-panel__head">
-				<h2>{ __( 'Site', 'turner' ) }</h2>
+				<h2>
+					{ _x(
+						'Site',
+						'top bar button and panel: site name and logo',
+						'turner'
+					) }
+				</h2>
 				<Button
 					icon={ close }
 					label={ __( 'Close', 'turner' ) }
@@ -69,7 +82,7 @@ export default function SitePanel( { onClose } ) {
 						isDestructive
 						onClick={ () => setLogoId( 0 ) }
 					>
-						{ __( 'Remove', 'turner' ) }
+						{ _x( 'Remove', 'remove the site logo', 'turner' ) }
 					</Button>
 				) : null }
 			</div>

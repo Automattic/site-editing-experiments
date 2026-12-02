@@ -7,7 +7,7 @@ import { Button } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf, _x } from '@wordpress/i18n';
 
 export default function PublishButton( { doc } ) {
 	const [ message, setMessage ] = useState( '' );
@@ -78,7 +78,11 @@ export default function PublishButton( { doc } ) {
 		}
 	};
 
-	let label = __( 'Publish', 'turner' );
+	let label = _x(
+		'Publish',
+		'button: save and publish every change',
+		'turner'
+	);
 	if ( isSaving ) {
 		label = __( 'Publishing…', 'turner' );
 	} else if ( count > 0 ) {

@@ -9,6 +9,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       turner
+ * Domain Path:       /languages
  *
  * @package Turner
  */
@@ -21,6 +22,15 @@ define( 'TURNER_URL', plugin_dir_url( __FILE__ ) );
 
 require_once TURNER_DIR . 'inc/sample.php';
 require_once TURNER_DIR . 'inc/rest.php';
+
+/**
+ * Translations: PHP strings from languages/turner-{locale}.mo, or from
+ * WordPress's own language folder when a translation is installed there.
+ */
+function turner_load_textdomain() {
+	load_plugin_textdomain( 'turner', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'init', 'turner_load_textdomain' );
 
 /**
  * The screen's hook suffix, set when the menu item is added.
@@ -144,6 +154,9 @@ function turner_enqueue() {
 	);
 
 	wp_enqueue_script( 'turner', TURNER_URL . 'build/index.js', $asset['dependencies'], $asset['version'], true );
+	// The app's strings: languages/turner-{locale}-turner.json, or
+	// WordPress's own language folder.
+	wp_set_script_translations( 'turner', 'turner', TURNER_DIR . 'languages' );
 	wp_add_inline_script(
 		'turner',
 		'window.turnerSettings = ' . wp_json_encode(
@@ -159,6 +172,8 @@ function turner_enqueue() {
 	);
 
 	wp_enqueue_style( 'turner', TURNER_URL . 'build/style-index.css', array( 'wp-components', 'wp-block-editor', 'wp-edit-blocks', 'wp-format-library' ), $asset['version'] );
+	// Right-to-left languages get the mirrored stylesheet.
+	wp_style_add_data( 'turner', 'rtl', 'replace' );
 
 	wp_enqueue_media();
 	wp_enqueue_editor_format_library_assets();

@@ -7,16 +7,21 @@
 	"scripts": {
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
-		"lint:js": "wp-scripts lint-js src"
+		"lint:js": "wp-scripts lint-js src",
+		"i18n": "node bin/i18n.mjs"
 	},
 	"files": [
 		"build",
 		"inc",
+		"languages",
 		"turner.php",
 		"README.md"
 	],
 	"devDependencies": {
-		"@wordpress/scripts": "^36.1.0"
+		"@babel/cli": "^7.29.7",
+		"@wordpress/babel-plugin-makepot": "^7.2.0",
+		"@wordpress/scripts": "^36.1.0",
+		"gettext-parser": "^10.0.0"
 	},
 	"dependencies": {
 		"@wordpress/icons": "^21.0.0"

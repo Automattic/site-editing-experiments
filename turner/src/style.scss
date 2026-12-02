@@ -402,6 +402,69 @@ $accent: var(--wp-admin-theme-color, #3858e9);
 	}
 }
 
+// A side panel on the other side, over the canvas: the section's layouts.
+.turner-panel.is-end {
+	left: auto;
+	right: 0;
+	width: 380px;
+	border-right: 0;
+	border-left: 1px solid #e0e0e0;
+	box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+}
+
+.turner-section-outline.is-active {
+	box-shadow: inset 0 0 0 3px $accent;
+}
+
+.turner-layouts {
+	&__grid {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	&__choice {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		text-align: left;
+		font: inherit;
+
+		&:hover .turner-layouts__preview,
+		&:focus-visible .turner-layouts__preview {
+			box-shadow: 0 0 0 2px $accent;
+		}
+
+		&[aria-pressed="true"] .turner-layouts__preview {
+			box-shadow: 0 0 0 3px $accent;
+		}
+
+		&[aria-pressed="true"] .turner-layouts__name {
+			font-weight: 600;
+		}
+	}
+
+	&__preview {
+		display: block;
+		border-radius: 6px;
+		overflow: hidden;
+		box-shadow: 0 0 0 1px #ddd;
+		max-height: 240px;
+	}
+
+	&__name {
+		font-size: 13px;
+	}
+}
+
 // Add a section.
 .turner-add-section {
 	&__layout {

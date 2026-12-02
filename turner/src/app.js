@@ -14,6 +14,7 @@ import SiteCanvas from './site-canvas';
 import Writer from './writer';
 import PagesPanel from './pages-panel';
 import StylePanel from './style-panel';
+import SitePanel from './site-panel';
 import PublishButton from './publish-button';
 import { useUndoShortcuts } from './undo';
 
@@ -70,6 +71,15 @@ export default function App() {
 						</Button>
 						<Button
 							variant={
+								panel === 'site' ? 'primary' : 'secondary'
+							}
+							onClick={ () => toggle( 'site' ) }
+							aria-expanded={ panel === 'site' }
+						>
+							{ __( 'Site', 'turner' ) }
+						</Button>
+						<Button
+							variant={
 								panel === 'style' ? 'primary' : 'secondary'
 							}
 							onClick={ () => toggle( 'style' ) }
@@ -113,6 +123,9 @@ export default function App() {
 							onOpen={ open }
 							onClose={ () => setPanel( null ) }
 						/>
+					) }
+					{ panel === 'site' && (
+						<SitePanel onClose={ () => setPanel( null ) } />
 					) }
 					{ panel === 'style' && (
 						<StylePanel onClose={ () => setPanel( null ) } />

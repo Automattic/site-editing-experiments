@@ -13,22 +13,26 @@ Requires a block theme. Developed and tested on WordPress 7.1 with Twenty Twenty
 ## What's on screen
 
 - **The site, live, filling the screen.** The page is shown in its own template, so the header, footer and menu are there as visitors see them. Editor-only placeholders that never show on the site (an empty featured image) are hidden.
-- **A thin bar at the top** with **Pages**, **Style** and **Publish**, plus undo, redo and **Open the full editor**.
+- **A thin bar at the top** with **Pages**, **Site**, **Style** and **Publish**, plus undo, redo and **Open the full editor**.
 - **Click any text and type. Click a picture to replace it.** Only blocks that hold content (text, headings, pictures, buttons, the site title) can be clicked into; everything else is locked. Their toolbars are core's own, as in a section's content-only mode.
 - **Hover a section** for what a section can do, and nothing else:
   - **Layout** steps through three or four preset arrangements of the section's first media & text, columns or cover block (picture left or right, column widths, where a cover's text sits). It says "Layout 2 of 3" as it goes. Sections with nothing to rearrange have no Layout button.
-  - **Colour** steps through the theme's palette for the section's background, with text in the theme's `base` or `contrast` colour so it stays readable when the look changes, then back to the theme's own. Colours that match the page behind are skipped, so every click shows a change.
+  - **Colour** steps through the theme's palette for the section's background, with text in the theme's `base` or `contrast` colour so it stays readable when the colours change, then back to the theme's own. Colours that match the page behind are skipped, so every click shows a change.
   - **Move up**, **Move down** and **Remove**.
 - **Add section**, above and below the section under the pointer, opens ready-made sections from the theme and WordPress by kind (Banners, Text, Call to action, Testimonials and so on) with previews. It never opens a block inserter. An empty page has one **Add a section** button.
 - **The header and footer** are outlined on hover and labelled "Site header · Changes show on every page".
 
 ![Add a section: kinds of section on the left, previews on the right](docs/screenshots/03-add-section.jpg)
 
+### Site
+
+The **site name** and **logo**, which show on every page.
+
 ### Style
 
-A handful of complete **looks**, each a matched set of colours and fonts (the theme's style variations that set both), plus **Theme default**. Choosing one restyles the canvas straight away; nothing changes on the site until Publish. There are no separate colour or font pickers. Below them: the **site name** and **logo**.
+**Colours** and **Typography**, chosen separately from the theme's own options (its style variations: colour palettes, and font pairings). Picking colours keeps the fonts, and picking fonts keeps the colours; **Theme default** in each goes back to the theme's. The canvas restyles straight away; nothing changes on the site until Publish. There are no separate colour or font pickers.
 
-![Style: seven looks with their colours and font, the site name and Add a logo](docs/screenshots/04-style.jpg)
+![Style: colour palettes with their swatches, then font pairings, with Afternoon and Beiruti & Literata chosen and the canvas previewing them](docs/screenshots/04-style.jpg)
 
 ### Pages
 
@@ -42,7 +46,7 @@ Every page, in the order the menu shows them, with **Homepage** and **Draft · n
 
 ### Publish
 
-One button saves everything at once (the page, the header and footer, the look, the site name, the page order) and publishes a draft that's open. It counts what's changed: "Publish (3 changes)". Leaving with unpublished changes asks first.
+One button saves everything at once (the page, the header and footer, the colours and fonts, the site name, the page order) and publishes a draft that's open. It counts what's changed: "Publish (3 changes)". Leaving with unpublished changes asks first.
 
 ### Open the full editor
 
@@ -58,7 +62,7 @@ Everything Turner saves is core block markup and core settings: block attributes
 - The page's template (by the template hierarchy for pages) is parsed and shown with `BlockEditorProvider` and `BlockCanvas`, with the page as block context, so Post Content and the template parts edit their own records through core-data. The template itself isn't changed.
 - Every block gets an explicit editing mode: content blocks `contentOnly`, the rest `disabled`. The Navigation, Query and Comments blocks, and everything in them, are always `disabled`.
 - The section tools sit over the canvas iframe and change sections with `replaceInnerBlocks` and `updateBlockAttributes`.
-- Looks are previewed by `POST /turner/v1/preview-styles`, which returns the global stylesheet and font faces with that look as the user's styles, without saving anything.
+- Colours and fonts are previewed by `POST /turner/v1/preview-styles`, which returns the global stylesheet and font faces with them as the user's styles, without saving anything.
 
 ## Known gaps
 

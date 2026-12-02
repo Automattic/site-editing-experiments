@@ -38,7 +38,7 @@ The **site name** and **logo**, which show on every page.
 
 ### Pages
 
-Every page, in the order the menu shows them, with **Homepage** and **Draft · not in the menu yet** badges. Move pages up and down to reorder the menu, **Make this the homepage** from ⋮, and **Add page** by name (it opens straight away, as a draft until published). The order is each page's menu order, which the Page List menu block themes start with follows; a menu made of custom links won't follow it.
+Every page, in the order the menu shows them, with **Homepage** and **Draft · not in the menu yet** badges. Move pages up and down to reorder the menu (the menu on the canvas follows straight away, the site's when you publish), **Make this the homepage** from ⋮, and **Add page** by name (it opens straight away, as a draft until published). The order is each page's menu order, which the Page List menu block themes start with follows; a menu made of custom links won't follow it.
 
 **Blog posts** are below: **Write a post** opens a plain writing view with a title and only the blocks writing needs (paragraphs, headings, pictures, galleries, lists, quotes, embeds), with no template around it.
 
@@ -64,6 +64,8 @@ Everything Turner saves is core block markup and core settings: block attributes
 - The page's template (by the template hierarchy for pages) is parsed and shown with `BlockEditorProvider` and `BlockCanvas`, with the page as block context, so Post Content and the template parts edit their own records through core-data. The template itself isn't changed.
 - Every block gets an explicit editing mode: content blocks `contentOnly`, the rest `disabled`. The Navigation, Query and Comments blocks, and everything in them, are always `disabled`.
 - The section tools sit over the canvas iframe and change sections with `replaceInnerBlocks` and `updateBlockAttributes`.
+- Moving pages edits each page's menu order, as one undo step. A Page List orders pages as loaded, not as edited, so the loaded pages are given the edited order too, as a string: it sorts the same, and core-data doesn't take it for the saved value and drop the edit (`src/page-order.js`).
+- Undo is guarded (`src/undo.js`): blocks make some changes of their own as the canvas loads, marked not to be undone, which WordPress's undo history folds into a step of their own at the first real change. So until something is published, Undo goes back only while there are unsaved changes, where the editing began.
 - Layouts are Create not Learn's arrangements, copied into `src/layouts/` (see its README for where from).
 - Colours and fonts are previewed by `POST /turner/v1/preview-styles`, which returns the global stylesheet and font faces with them as the user's styles, without saving anything.
 

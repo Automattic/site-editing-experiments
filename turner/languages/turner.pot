@@ -43,12 +43,12 @@ msgid "Open Pages to add one."
 msgstr ""
 
 #: src/app.js:74
-#: src/pages-panel.js:49
+#: src/pages-panel.js:50
 msgid "(no title)"
 msgstr ""
 
 #: src/layout-panel.js:82
-#: src/pages-panel.js:143
+#: src/pages-panel.js:140
 #: src/site-panel.js:39
 #: src/style-panel.js:222
 msgid "Close"
@@ -161,79 +161,80 @@ msgstr ""
 msgid "As it is"
 msgstr ""
 
-#: src/pages-panel.js:148
+#: src/pages-panel.js:145
 msgid ""
-"Your menu shows your published pages in this order. Publish to update it."
+"Your menu shows your published pages in this order. Moves show in the menu "
+"straight away, and on your site when you publish."
 msgstr ""
 
-#: src/pages-panel.js:183
+#: src/pages-panel.js:180
 msgid "Homepage"
 msgstr ""
 
-#: src/pages-panel.js:188
+#: src/pages-panel.js:185
 msgid "Draft · not in the menu yet"
 msgstr ""
 
-#: src/pages-panel.js:198
+#: src/pages-panel.js:195
 #: src/section-tools.js:341
 msgid "Move up"
 msgstr ""
 
-#: src/pages-panel.js:206
+#: src/pages-panel.js:203
 #: src/section-tools.js:356
 msgid "Move down"
 msgstr ""
 
-#: src/pages-panel.js:213
+#: src/pages-panel.js:210
 msgid "More"
 msgstr ""
 
-#: src/pages-panel.js:236
+#: src/pages-panel.js:233
 msgid "Make this the homepage"
 msgstr ""
 
-#: src/pages-panel.js:247
+#: src/pages-panel.js:244
 msgid "Open in the full editor"
 msgstr ""
 
-#: src/pages-panel.js:264
+#: src/pages-panel.js:261
 msgid "New page"
 msgstr ""
 
-#: src/pages-panel.js:265
+#: src/pages-panel.js:262
 msgid "For example, Menu or Prices"
 msgstr ""
 
-#: src/pages-panel.js:279
+#: src/pages-panel.js:276
 msgid "Add page"
 msgstr ""
 
-#: src/pages-panel.js:284
+#: src/pages-panel.js:281
 msgid "Blog posts"
 msgstr ""
 
-#: src/pages-panel.js:292
+#: src/pages-panel.js:289
 msgid "Write a post"
 msgstr ""
 
-#: src/publish-button.js:71
-msgid "Published"
-msgstr ""
-
-#: src/publish-button.js:76
-msgid "Something went wrong. Try again."
-msgstr ""
-
-#: src/publish-button.js:87
-msgid "Publishing…"
-msgstr ""
-
-#: src/publish-button.js:91
+#: src/publish-button.js:102
 #. translators: %d: number of things changed.
 msgid "Publish (%d change)"
 msgid_plural "Publish (%d changes)"
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/publish-button.js:80
+msgid "Published"
+msgstr ""
+
+#: src/publish-button.js:85
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: src/publish-button.js:98
+msgid "Publishing…"
+msgstr ""
 
 #: src/section-actions.js:118
 msgid "This section can’t change color"
@@ -342,7 +343,7 @@ msgid "The simple editor needs a block theme, such as Twenty Twenty-Five."
 msgstr ""
 
 #: src/app.js:66
-#: src/pages-panel.js:140
+#: src/pages-panel.js:137
 msgctxt "top bar button and panel"
 msgid "Pages"
 msgstr ""
@@ -364,12 +365,12 @@ msgctxt "panel title"
 msgid "Layout"
 msgstr ""
 
-#: src/pages-panel.js:310
+#: src/pages-panel.js:307
 msgctxt "post status"
 msgid "Draft"
 msgstr ""
 
-#: src/publish-button.js:81
+#: src/publish-button.js:92
 msgctxt "button: save and publish every change"
 msgid "Publish"
 msgstr ""

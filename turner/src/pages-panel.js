@@ -27,6 +27,7 @@ import {
 } from '@wordpress/icons';
 
 import { fullEditorUrl } from './settings';
+import { movePages } from './page-order';
 
 const PAGE_QUERY = {
 	per_page: 100,
@@ -66,7 +67,8 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 						} ) )
 						.sort(
 							( a, b ) =>
-								( a.menu_order ?? 0 ) - ( b.menu_order ?? 0 ) ||
+								Number( a.menu_order ?? 0 ) -
+									Number( b.menu_order ?? 0 ) ||
 								titleOf( a ).localeCompare(
 									titleOf( b ),
 									document.documentElement.lang || undefined
@@ -84,17 +86,12 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 	const [ newTitle, setNewTitle ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
 
+	// One step in Undo; the menu follows at once. See ./page-order.
 	const move = ( index, direction ) => {
 		const order = [ ...pages ];
 		const to = index + direction;
 		[ order[ index ], order[ to ] ] = [ order[ to ], order[ index ] ];
-		order.forEach( ( page, i ) => {
-			if ( page.menu_order !== i ) {
-				editEntityRecord( 'postType', 'page', page.id, {
-					menu_order: i,
-				} );
-			}
-		} );
+		movePages( order );
 	};
 
 	const addPage = async ( event ) => {
@@ -146,7 +143,7 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 			</div>
 			<p className="turner-panel__help">
 				{ __(
-					'Your menu shows your published pages in this order. Publish to update it.',
+					'Your menu shows your published pages in this order. Moves show in the menu straight away, and on your site when you publish.',
 					'turner'
 				) }
 			</p>

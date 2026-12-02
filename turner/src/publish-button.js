@@ -9,12 +9,13 @@ import { useSelect, useDispatch } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import { __, _n, sprintf, _x } from '@wordpress/i18n';
 
-import { store as pageOrderStore, publishPageOrder } from './page-order';
+import { pagesPublished } from './page-order';
+import { undoPastPublish } from './undo';
 
 export default function PublishButton( { doc } ) {
 	const [ message, setMessage ] = useState( '' );
 	const [ isPublishing, setIsPublishing ] = useState( false );
-	const { dirty, isSaving, isDraft, moved } = useSelect(
+	const { dirty, isSaving, isDraft } = useSelect(
 		( select ) => {
 			const core = select( coreStore );
 			const record = doc.id
@@ -22,7 +23,6 @@ export default function PublishButton( { doc } ) {
 				: null;
 			return {
 				dirty: core.__experimentalGetDirtyEntityRecords(),
-				moved: select( pageOrderStore ).getChanges().length,
 				isSaving: core.__experimentalGetEntitiesBeingSaved().length > 0,
 				isDraft:
 					record?.status === 'draft' ||
@@ -34,14 +34,15 @@ export default function PublishButton( { doc } ) {
 	const { editEntityRecord, saveEditedEntityRecord } =
 		useDispatch( coreStore );
 
-	// Each page that moved in the menu counts as a change.
-	const count = dirty.length + moved;
+	const count = dirty.length;
 	const busy = isSaving || isPublishing;
 	const canPublish = ( count > 0 || isDraft ) && ! busy;
 
 	const publish = async () => {
 		setMessage( '' );
 		setIsPublishing( true );
+		// Set first, so the saves that follow show Undo as it now is.
+		undoPastPublish();
 		try {
 			if ( isDraft ) {
 				editEntityRecord( 'postType', doc.postType, doc.id, {
@@ -75,8 +76,7 @@ export default function PublishButton( { doc } ) {
 					}
 				);
 			}
-			// The menu's new order last, once the pages it lists are saved.
-			await publishPageOrder();
+			pagesPublished();
 			setMessage( __( 'Published', 'turner' ) );
 			setTimeout( () => setMessage( '' ), 2500 );
 		} catch ( error ) {

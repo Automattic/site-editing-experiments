@@ -27,7 +27,7 @@ import {
 } from '@wordpress/icons';
 
 import { fullEditorUrl } from './settings';
-import { store as pageOrderStore, movePages } from './page-order';
+import { movePages } from './page-order';
 
 const PAGE_QUERY = {
 	per_page: 100,
@@ -54,7 +54,6 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 		const core = select( coreStore );
 		const records = core.getEntityRecords( 'postType', 'page', PAGE_QUERY );
 		const site = core.getEditedEntityRecord( 'root', 'site' );
-		const moved = select( pageOrderStore ).getOrder();
 		return {
 			pages: records
 				? records
@@ -65,11 +64,11 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 								'page',
 								record.id
 							),
-							menu_order: moved[ record.id ] ?? record.menu_order,
 						} ) )
 						.sort(
 							( a, b ) =>
-								( a.menu_order ?? 0 ) - ( b.menu_order ?? 0 ) ||
+								Number( a.menu_order ?? 0 ) -
+									Number( b.menu_order ?? 0 ) ||
 								titleOf( a ).localeCompare(
 									titleOf( b ),
 									document.documentElement.lang || undefined
@@ -87,8 +86,7 @@ export default function PagesPanel( { current, onOpen, onClose } ) {
 	const [ newTitle, setNewTitle ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
 
-	// The new order shows in the menu at once and is saved by Publish. See
-	// ./page-order.
+	// One step in Undo; the menu follows at once. See ./page-order.
 	const move = ( index, direction ) => {
 		const order = [ ...pages ];
 		const to = index + direction;

@@ -16,5 +16,5 @@
 		'wp-media-utils',
 		'wp-primitives'
 	),
-	'version' => 'a4e0e87a6a7a4cf72d62'
+	'version' => 'b0e4705028bc7911c314'
 );

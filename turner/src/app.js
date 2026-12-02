@@ -16,8 +16,7 @@ import PagesPanel from './pages-panel';
 import StylePanel from './style-panel';
 import SitePanel from './site-panel';
 import PublishButton from './publish-button';
-import { useUndoShortcuts } from './undo';
-import { store as pageOrderStore } from './page-order';
+import { useUndoShortcuts, canUndo } from './undo';
 
 export default function App() {
 	const [ doc, setDoc ] = useState( {
@@ -34,7 +33,7 @@ export default function App() {
 				? core.getEditedEntityRecord( 'postType', doc.postType, doc.id )
 				: null;
 			return {
-				hasUndo: core.hasUndo(),
+				hasUndo: canUndo( select ),
 				hasRedo: core.hasRedo(),
 				title: record?.title,
 			};
@@ -235,7 +234,7 @@ function useWarnBeforeLeaving() {
 	const isDirty = useSelect(
 		( select ) =>
 			select( coreStore ).__experimentalGetDirtyEntityRecords().length >
-				0 || select( pageOrderStore ).getChanges().length > 0,
+			0,
 		[]
 	);
 	useEffect( () => {

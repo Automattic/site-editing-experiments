@@ -1,0 +1,24 @@
+{
+	"name": "turner",
+	"version": "0.1.0",
+	"private": true,
+	"description": "A very simple site editor: you edit the website itself, with three things in a top bar (Pages, Style, Publish), sections you can only re-lay, recolour, move, remove and add, and a link to the full editor.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src"
+	},
+	"files": [
+		"build",
+		"inc",
+		"turner.php",
+		"README.md"
+	],
+	"devDependencies": {
+		"@wordpress/scripts": "^36.1.0"
+	},
+	"dependencies": {
+		"@wordpress/icons": "^21.0.0"
+	}
+}

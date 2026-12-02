@@ -1,0 +1,78 @@
+# Turner: a very simple site editor
+
+A WordPress plugin that tries one rule: **you edit the website itself, never an editor.** There are no modes, no sidebar, no block inserter, and nothing to learn the name of. It's a separate screen beside the site editor (**Simple editor** in wp-admin), for someone building a site for the first time.
+
+Requires a block theme. Developed and tested on WordPress 7.1 with Twenty Twenty-Five.
+
+![Hovering a section: an outline, Layout, Colour, Move up, Move down and Remove, and Add section above and below](docs/screenshots/01-section.jpg)
+
+## Try it
+
+**[Open it in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Automattic/site-editing-experiments/trunk/turner/blueprint.json)**: a throwaway WordPress with Turner active, a three-page sample site and the Simple editor open on the home page. Give it a minute to start, and use a desktop browser. Nothing is kept.
+
+## What's on screen
+
+- **The site, live, filling the screen.** The page is shown in its own template, so the header, footer and menu are there as visitors see them. Editor-only placeholders that never show on the site (an empty featured image) are hidden.
+- **A thin bar at the top** with **Pages**, **Style** and **Publish**, plus undo, redo and **Open the full editor**.
+- **Click any text and type. Click a picture to replace it.** Only blocks that hold content (text, headings, pictures, buttons, the site title) can be clicked into; everything else is locked. Their toolbars are core's own, as in a section's content-only mode.
+- **Hover a section** for what a section can do, and nothing else:
+  - **Layout** steps through three or four preset arrangements of the section's first media & text, columns or cover block (picture left or right, column widths, where a cover's text sits). It says "Layout 2 of 3" as it goes. Sections with nothing to rearrange have no Layout button.
+  - **Colour** steps through the theme's palette for the section's background, with text in the theme's `base` or `contrast` colour so it stays readable when the look changes, then back to the theme's own. Colours that match the page behind are skipped, so every click shows a change.
+  - **Move up**, **Move down** and **Remove**.
+- **Add section**, above and below the section under the pointer, opens ready-made sections from the theme and WordPress by kind (Banners, Text, Call to action, Testimonials and so on) with previews. It never opens a block inserter. An empty page has one **Add a section** button.
+- **The header and footer** are outlined on hover and labelled "Site header · Changes show on every page".
+
+![Add a section: kinds of section on the left, previews on the right](docs/screenshots/03-add-section.jpg)
+
+### Style
+
+A handful of complete **looks**, each a matched set of colours and fonts (the theme's style variations that set both), plus **Theme default**. Choosing one restyles the canvas straight away; nothing changes on the site until Publish. There are no separate colour or font pickers. Below them: the **site name** and **logo**.
+
+![Style: seven looks with their colours and font, the site name and Add a logo](docs/screenshots/04-style.jpg)
+
+### Pages
+
+Every page, in the order the menu shows them, with **Homepage** and **Draft · not in the menu yet** badges. Move pages up and down to reorder the menu, **Make this the homepage** from ⋮, and **Add page** by name (it opens straight away, as a draft until published). The order is each page's menu order, which the Page List menu block themes start with follows; a menu made of custom links won't follow it.
+
+**Blog posts** are below: **Write a post** opens a plain writing view with a title and only the blocks writing needs (paragraphs, headings, pictures, galleries, lists, quotes, embeds), with no template around it.
+
+![Pages: Home, Privacy Policy, About and Contact with move buttons, Add page, and Write a post](docs/screenshots/05-pages.jpg)
+
+![The writing view: a title and a paragraph](docs/screenshots/06-writer.jpg)
+
+### Publish
+
+One button saves everything at once (the page, the header and footer, the look, the site name, the page order) and publishes a draft that's open. It counts what's changed: "Publish (3 changes)". Leaving with unpublished changes asks first.
+
+### Open the full editor
+
+For anything else (templates, patterns, block settings, spacing, Global Styles), **Open the full editor** goes to WordPress's own editor for the same page. Progressive disclosure here is two editors, not more layers in one.
+
+## It keeps working without the plugin
+
+Everything Turner saves is core block markup and core settings: block attributes the block supports (`backgroundColor`, `textColor`, `mediaPosition`, `width`, `contentPosition`), core blocks reordered, inserted from core and theme patterns or removed, the site's own global styles, the site name and logo, and each page's menu order. There are no custom blocks, attributes, post meta or options. With the sample site edited and published, the home page's front-end markup was identical with Turner active and deactivated.
+
+## How it's built
+
+- One admin screen, full screen over wp-admin, with the block editor's settings from `get_block_editor_settings()`.
+- The page's template (by the template hierarchy for pages) is parsed and shown with `BlockEditorProvider` and `BlockCanvas`, with the page as block context, so Post Content and the template parts edit their own records through core-data. The template itself isn't changed.
+- Every block gets an explicit editing mode: content blocks `contentOnly`, the rest `disabled`. The Navigation, Query and Comments blocks, and everything in them, are always `disabled`.
+- The section tools sit over the canvas iframe and change sections with `replaceInnerBlocks` and `updateBlockAttributes`.
+- Looks are previewed by `POST /turner/v1/preview-styles`, which returns the global stylesheet and font faces with that look as the user's styles, without saving anything.
+
+## Known gaps
+
+- The menu follows page order only when it's a Page List; there's no hiding a page from the menu, and no removing a page.
+- Layout only knows media & text, columns and cover blocks.
+- Colour changes the section's background and text; blocks inside with colours of their own keep them.
+- No mobile layout, and not checked with screen readers.
+- Tested in headless Chrome only.
+
+## Develop
+
+```sh
+npm install
+npm run build   # or: npm start
+```
+
+`build/` is committed, so Playground can install the plugin straight from the repository.

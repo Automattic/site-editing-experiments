@@ -1,0 +1,47 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Turner: a very simple site editor",
+		"description": "Edit the website itself: click text to type, click a picture to replace it, hover a section for Layout, Colour, Move and Remove, and + to add a section. Pages, Style and Publish in the top bar.",
+		"author": "Automattic",
+		"categories": [
+			"editor",
+			"design"
+		]
+	},
+	"landingPage": "/wp-admin/admin.php?page=turner",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/Automattic/site-editing-experiments",
+				"ref": "trunk",
+				"path": "turner"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "turner"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "twentytwentyfive"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\nglobal $wpdb;\nupdate_user_meta( 1, $wpdb->prefix . 'persisted_preferences', array(\n\t'core/edit-post' => array( 'welcomeGuide' => false ),\n\t'core' => array( 'welcomeGuide' => false, 'enableChoosePatternModal' => false ),\n\t'_modified' => gmdate( 'c' ),\n) );\nif ( function_exists( 'turner_create_sample_site' ) ) {\n\tturner_create_sample_site();\n}\n"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Turner"
+			}
+		}
+	]
+}
